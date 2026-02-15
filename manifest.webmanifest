@@ -1,0 +1,12 @@
+{
+  "name": "Sloth Path",
+  "short_name": "Sloth Path",
+  "description": "Grow a tiny forest trail by completing 1–3 daily habits. All local.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#07110d",
+  "theme_color": "#07110d",
+  "icons": [
+    {"src": "assets/sloth.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sloth Path</title>
+  <meta name="description" content="Sloth Path — grow a tiny forest trail by completing 1–3 daily habits. No accounts. All local." />
+  <meta property="og:title" content="Sloth Path" />
+  <meta property="og:description" content="Grow a tiny forest trail by completing 1–3 daily habits. Offline-friendly, no accounts." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/sloth.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#07110d" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="assets/sloth.svg" alt="Sloth" />
+        <div>
+          <h1>Sloth Path</h1>
+          <p class="tag">slow habits, tiny trail</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnShare" class="btn secondary" type="button">Export today card</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Today</h2>
+      <p class="muted">Pick up to <b>3</b> habits. Complete them to grow your path. Everything stays on this device.</p>
+
+      <div class="row">
+        <input id="newHabit" class="input" placeholder="Add a habit (e.g., water, stretch, write 1 paragraph)" maxlength="48" />
+        <button id="btnAdd" class="btn" type="button">Add</button>
+      </div>
+
+      <div id="habitList" class="habitList" aria-live="polite"></div>
+
+      <div class="row split">
+        <div class="pill">Streak: <span id="streak">0</span></div>
+        <button id="btnResetDay" class="btn ghost" type="button">Reset today</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your forest trail</h2>
+      <p class="muted">Each completed day adds a little step forward. Miss a day, the sloth doesn’t judge—your streak just resets.</p>
+      <canvas id="trail" width="960" height="360" class="trail"></canvas>
+      <div class="row split">
+        <div class="pill">Days completed: <span id="daysCompleted">0</span></div>
+        <button id="btnClearAll" class="btn ghost danger" type="button">Clear all data</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Static site. No accounts. No keys. <a href="https://github.com/owleggsbot/sloth-path" target="_blank" rel="noreferrer">Source</a>.</p>
+    </footer>
+  </main>
+
+  <dialog id="shareDialog">
+    <form method="dialog" class="dialog">
+      <h3>Today card</h3>
+      <p class="muted">Right-click / long-press to save.</p>
+      <canvas id="share" width="1200" height="630"></canvas>
+      <menu>
+        <button class="btn secondary" value="close">Close</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
